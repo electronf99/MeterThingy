@@ -11,8 +11,9 @@ import psutil
 
 from MeterThingy import Transmitter
 from MeterThingy import Dashboard
-from Collectors.ASUSWrtThread import ASUSWrtThread
+# from Collectors.ASUSWrtThread import ASUSWrtThread
 from Collectors.LocalNetThread import LocalNetThread
+from Collectors.SNMPNetThread import SNMPNetThread
 
 
 
@@ -99,7 +100,7 @@ async def main(location, debug, dry_run, display, start_time):
     if location == "work":
         CollectorThread = LocalNetThread()
     else:
-        CollectorThread = ASUSWrtThread()
+        CollectorThread = SNMPNetThread()
 
     CollectorThread.start()
      
